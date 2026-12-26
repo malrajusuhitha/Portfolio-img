@@ -1,0 +1,113 @@
+.project-deck {
+  position: relative;
+  display: grid;
+  gap: clamp(24px, 4svh, 40px);
+}
+
+.project-row {
+  min-width: 0;
+  display: grid;
+}
+
+.project-row article {
+  transform-origin: top center;
+  transform: translateY(var(--lift, 0px)) scale(var(--scale, 1));
+  filter: brightness(var(--light, 1));
+}
+
+.project-deck[data-stack] {
+  grid-auto-rows: 1fr;
+  row-gap: clamp(84px, 15svh, 165px);
+  margin-bottom: 4svh;
+}
+
+.project-deck[data-stack] .project-row {
+  position: sticky;
+  top: var(--pin);
+}
+
+.project-deck[data-stack] article {
+  border-top-color: #bd964e;
+  background: linear-gradient(125deg, #171410, #0e0c0a 55%, #12100d);
+  box-shadow: 0 -3px 14px #0006, 0 18px 38px #0006;
+}
+
+
+.project-deck[data-stack] article {
+  display: grid;
+}
+
+@media (max-width: 899.98px) {
+  .project-deck[data-stack] article > .grid {
+    align-content: space-between;
+  }
+}
+
+.work-nav {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 28px);
+  height: clamp(68px, 10svh, 88px);
+  background: #000;
+  box-shadow: 0 7px 9px -4px #000;
+  transform: translateY(var(--release, 0px));
+  font: 500 12px/1.3 'Montserrat', sans-serif;
+  letter-spacing: .28em;
+  color: #e5bb62;
+  white-space: nowrap;
+}
+
+.work-nav::after {
+  content: "";
+  order: 1;
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #ac864998, #ac864925);
+}
+
+.work-progress, .work-count, .work-controls {
+  order: 2;
+  display: flex;
+  align-items: center;
+}
+
+.work-progress { gap: 5px; }
+.work-progress span {
+  height: 3px;
+  width: clamp(12px, 1.8vw, 29px);
+  background: #3e3225;
+}
+.work-progress .filled { background: #d3a950; }
+.work-progress .current { background: #ffdf9e; box-shadow: 0 0 9px #d6aa527a; }
+.work-count { color: #b9a894; font: 13px/1.2 ui-monospace, monospace; letter-spacing: .08em; gap: 8px; }
+.work-count strong { color: #f4dba9; font-weight: 500; }
+.work-controls { gap: 8px; }
+.work-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #ead0a0;
+  border: 1px solid #886b41;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.work-controls button:disabled { opacity: .34; cursor: default; }
+.work-controls button:enabled:hover, .work-controls button:focus-visible {
+  background: #e1b76c;
+  color: #100c05;
+}
+@media (max-width: 699px) {
+  .work-nav { height: 58px; gap: 9px; font-size: 10px; letter-spacing: .16em; }
+  .work-count { font-size: 11px; gap: 4px; }
+  .work-controls { gap: 5px; }
+  .work-controls button { width: 36px; height: 36px; }
+  .work-progress { display: none; }
+}
+@media (max-width: 379px) {
+  .work-section-number { display: none; }
+}
+
